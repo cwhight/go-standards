@@ -110,5 +110,5 @@ cmd/<deployable>/
 - Split handlers and services by feature area, each package declaring its own interfaces. Split repositories by datastore and clients by vendor. Small deployables with a single area can get by with one package per layer. Avoid letting one catch-all service absorb every concern.
 - Imports point inwards from `main`. Packages for handlers, services, repositories and clients may import shared types and shared libraries, and never one another. Only `main` sees all of them.
 - Same area name in a handler package and a service package? Alias one in `main`.
-- An `internal/` one level up holds code shared by several deployables of the same service. Repositories and clients stay with their deployable.
+- All of a deployable's code lives under `cmd/<deployable>/internal/`. Never add a second `internal/` tree beside or above it, whatever the number of deployables. Repositories and clients stay with their deployable.
 - `main` contains no business logic.
