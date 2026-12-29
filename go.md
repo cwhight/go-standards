@@ -118,5 +118,5 @@ func (s *service) Get(ctx context.Context, id string) (*Invoice, error) {
 ## Pull requests
 
 - Size each PR to stand alone: about 400 hand-written lines and 10 files at most, with generated code and lock files left out of the count. The system keeps working once it merges.
-- Split oversized work into an ordered stack. A new API ships with its first caller, so nothing unused lands. Refactors get their own PR, apart from behaviour changes.
+- Split oversized work into an ordered stack. A new API ships with its first caller, so nothing unused lands. One exception: an API may go one PR ahead of its caller only when the two together would break the size limit, the description names the calling PR, Security reviews it as if it were live, the caller is the author's very next PR, and it is reverted if the caller is dropped. Anything else comes to the repo owner. Refactors get their own PR, apart from behaviour changes.
 - Keep unrelated churn out. Stray reformatting hides the real change.
